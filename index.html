@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bumgeun Park | KAIST</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#192b40;font:16px/1.6 Arial,sans-serif;--blue:#205b93;--grey:#526274;--serif:Georgia,'Times New Roman',serif}
+main{width:min(856px,90%);margin:clamp(36px,6vw,76px) auto 32px}
+header{display:grid;grid-template-columns:168px 1fr;gap:44px;align-items:center}
+header :is(svg,img){width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;color:#315d89}
+h1,h2,h3,p{margin:0}
+h1{font:normal 48px/1.1 var(--serif);letter-spacing:-1.4px}
+small{font:400 17px Arial,sans-serif;color:var(--grey);letter-spacing:0;white-space:nowrap;margin-left:6px}
+address{font:15px/1.5 Arial,sans-serif;color:var(--grey);margin-top:6px}
+p{margin:16px 0;color:#2c3a49;font:18px/1.5 var(--serif)}
+a,summary{color:var(--blue);text-decoration:none;cursor:pointer}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+nav{display:flex;align-items:center;gap:16px;font-size:15px}
+nav a+a{border-left:1px solid #ccd5df;padding-left:16px;line-height:1.1}
+section{margin:48px 0 12px}
+.heading,footer{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px}
+.heading{padding-bottom:12px;border-bottom:1px solid #a2b3c3}
+h2{font:normal 30px/1.2 var(--serif);letter-spacing:-.7px}
+article{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0}
+article+article,footer{border-top:1px solid #e0e6ec}
+em{font:600 14px/1.9 Arial,sans-serif;color:#32465a}
+i{display:block;font:normal 13px/1.6 Arial,sans-serif;color:#9d4c22}
+h3{font:600 21px/1.25 var(--serif);letter-spacing:-.25px}
+span{display:block;margin:5px 0;color:var(--grey);font-size:14px}
+b{color:#263849}
+summary{font-size:13px;width:fit-content}
+details p{margin:6px 0 0;font:15px/1.6 Arial,sans-serif}
+footer{padding-top:18px;color:var(--grey);font-size:13px}
+@media(max-width:700px){
+header{grid-template-columns:80px 1fr;gap:0 15px}
+header div{display:contents}header :is(svg,img){grid-row:1/3;border-radius:8px}
+h1{font-size:clamp(25px,6.6vw,36px);letter-spacing:-.8px}
+small{font-size:13px;margin:0}
+address{font-size:13px;line-height:1.4}
+header p,nav{grid-column:1/-1}
+p{font-size:17px}nav{gap:12px;font-size:14px}nav a+a{padding-left:12px}
+section{margin-top:34px}h2{font-size:23px}.heading{font-size:12px}
+article{display:block;padding:16px 0}i{display:inline;margin-left:10px}
+em{font-size:13px}h3{font-size:19px}span{font-size:13px}
+}
+
+section{scroll-margin-top:24px}
+#publications:not(:target) article:not([data-selected]),
+#publications:target .selected,#publications:not(:target) .all{display:none}
+#publications:target article{grid-template-columns:140px 1fr}
+@media(max-width:700px){#publications:target article{display:block}}
+</style></head><body id="top"><main>
+<header>
+<!-- Replace the SVG with <img src="portrait.jpg" alt="Bumgeun Park"> -->
+<svg viewBox="0 0 200 200" role=img aria-label="Portrait placeholder"><path fill="currentColor" opacity=".1" d="M0 0H200V200H0Z"/><g fill="currentColor" opacity=".35"><path d="M13 209Q15 156 57 144L79 135V112H121V135L143 144Q185 156 187 209Z"/><path d="M62 77C55 43 73 27 100 27S145 43 138 77Q145 77 138 94L133 97C129 117 111 130 100 130S71 117 67 97L62 94Q55 77 62 77"/></g><path fill="white" opacity=".68" d="M76 135L100 158L124 135L135 141L100 198L65 141Z"/></svg>
+<div><h1>Bumgeun Park <small lang=ko>박범근</small></h1>
+<address>Ph.D. Candidate, Electrical Engineering · KAIST</address>
+<p>I study how agents can learn reliable policies from limited experience. My research combines reinforcement learning and imitation learning, with applications in robotics and autonomous driving.</p>
+<nav><a href="mailto:j4t123@kaist.ac.kr">Email</a><a href="https://scholar.google.co.kr/citations?user=x17qPmAAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/Bumgeun96">GitHub</a>
+<!-- <a href="./blog/">Blog</a> -->
+</nav></div></header>
+<section id="publications">
+<div class="heading selected"><h2>Selected Publications</h2><a href="#publications">View all</a></div>
+<div class="heading all"><h2>All Publications</h2><a href="#top">Selected only</a></div>
+<!-- Add data-selected to an article to feature it on the homepage. -->
+<article data-selected>
+  <em>ICML 2026<i>Spotlight</i></em>
+  <div><h3><a href="https://proceedings.mlr.press/v306/park26i.html">Adaptive Policy Backbone via Shared Network</a></h3>
+    <span><b>Bumgeun Park</b>, Donghwan Lee</span>
+    <details><summary>Summary</summary><p>Lightweight layers on either side of a shared policy backbone let an agent adapt to a new task while keeping the backbone fixed.</p></details></div>
+</article>
+<article>
+  <em>ICLR 2026</em>
+  <div><h3><a href="https://openreview.net/forum?id=Gy83NOlS8f">Analysis of Approximate Linear Programming Solution to Markov Decision Problem with Log Barrier Function</a></h3>
+    <span>Donghwan Lee, Hyukjun Yang, <b>Bumgeun Park</b></span></div>
+</article>
+<article>
+  <em>IEEE Access 2026</em>
+  <div><h3><a href="https://doi.org/10.1109/ACCESS.2026.3660851">Deep Q-Learning With Gradient Target Tracking</a></h3>
+    <span><b>Bumgeun Park</b>, Taeho Lee, Donghwan Lee</span></div>
+</article>
+<article data-selected>
+  <em>arXiv 2026</em>
+  <div><h3><a href="https://arxiv.org/abs/2609.15123">Refinement-Based Flow Policy Optimization</a></h3>
+    <span><b>Bumgeun Park</b>, Hyukjun Yang, Donghwan Lee</span>
+    <details><summary>Summary</summary><p>The current policy samples actions, a critic guides their refinement, and flow matching trains the policy on the refined actions.</p></details></div>
+</article>
+<article>
+  <em>arXiv 2026</em>
+  <div><h3><a href="https://arxiv.org/abs/2609.33049">Is Online Interaction Necessary for Recovery? A Minimalist Approach to Robust Planning via Perturbation</a></h3>
+    <span><b>Bumgeun Park</b>, Donghwan Lee</span></div>
+</article>
+<article>
+  <em>arXiv 2026</em>
+  <div><h3><a href="https://arxiv.org/abs/2607.29419">Explore Beyond the Boundary Using Entropic Information</a></h3>
+    <span><b>Bumgeun Park</b>, Donghwan Lee</span></div>
+</article>
+<article data-selected>
+  <em>AAAI 2024</em>
+  <div><h3><a href="https://ojs.aaai.org/index.php/AAAI/article/view/30495">Virtual Action Actor-Critic Framework for Exploration (Student Abstract)</a></h3>
+    <span><b>Bumgeun Park</b>, Taeyoung Kim, Quoc-Vinh Lai-Dang, Dongsoo Har</span>
+    <details><summary>Summary</summary><p>This work studies how a virtual policy can help an actor-critic agent explore its environment.</p></details></div>
+</article>
+<article>
+  <em>PACLIC 2023</em>
+  <div><h3><a href="https://aclanthology.org/2023.paclic-1.84/">Enhanced Transformer Architecture for Natural Language Processing</a></h3>
+    <span>Woohyeon Moon, Taeyoung Kim, <b>Bumgeun Park</b>, Dongsoo Har</span></div>
+</article>
+<article>
+  <em>IEEE SENSORS 2023</em>
+  <div><h3><a href="https://doi.org/10.1109/SENSORS56945.2023.10324977">Sensor Fusion by Spatial Encoding for Autonomous Driving</a></h3>
+    <span>Quoc-Vinh Lai-Dang, Jihui Lee, <b>Bumgeun Park</b>, Dongsoo Har</span></div>
+</article>
+<article>
+  <em>ICIC 2023</em>
+  <div><h3><a href="https://doi.org/10.1007/978-981-99-4761-4_51">Off-Policy Reinforcement Learning with Loss Function Weighted by Temporal Difference Error</a></h3>
+    <span><b>Bumgeun Park</b>, Taeyoung Kim, Woohyeon Moon, Sarvar Hussain Nengroo, Dongsoo Har</span></div>
+</article>
+<article>
+  <em>ICAIIC 2023</em>
+  <div><h3><a href="https://doi.org/10.1109/ICAIIC57133.2023.10067011">Kick-motion Training with DQN in AI Soccer Environment</a></h3>
+    <span><b>Bumgeun Park</b>, Jihui Lee, Taeyoung Kim, Dongsoo Har</span></div>
+</article>
+<article>
+  <em>ROSE 2022</em>
+  <div><h3><a href="https://doi.org/10.1109/ROSE56499.2022.9977430">Path Planning of Cleaning Robot with Reinforcement Learning</a></h3>
+    <span>Woohyeon Moon, <b>Bumgeun Park</b>, Sarvar Hussain Nengroo, Taeyoung Kim, Dongsoo Har</span></div>
+</article>
+</section><footer>© Bumgeun Park<a href="#top">Back to top</a></footer></main></body></html>
