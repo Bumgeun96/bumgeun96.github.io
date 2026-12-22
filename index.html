@@ -11,7 +11,7 @@ address{font:15px/1.5 Arial,sans-serif;color:var(--grey);margin-top:6px}
 p{margin:16px 0;color:#2c3a49;font:18px/1.5 var(--serif)}
 a,summary{color:var(--blue);text-decoration:none;cursor:pointer}
 a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
-nav{display:flex;align-items:center;gap:16px;font-size:15px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-size:15px}
 nav a+a{border-left:1px solid #ccd5df;padding-left:16px;line-height:1.1}
 section{margin:48px 0 12px}
 .heading,footer{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px}
@@ -48,6 +48,9 @@ section{scroll-margin-top:24px}
 sup{font-size:.85em;color:var(--blue);line-height:0}
 .credit{display:inline-block;margin-left:.7em;font-size:13px;color:var(--grey);white-space:nowrap}
 @media(max-width:700px){.credit{display:block;margin:2px 0 0}}
+nav a{white-space:nowrap}
+@media(max-width:390px){nav{gap:7px;font-size:13px}nav a+a{padding-left:7px}}
+@media(max-width:330px){nav{gap:5px;font-size:12px}nav a+a{padding-left:5px}}
 </style></head><body id="top"><main>
 <header>
 <!-- Replace the SVG with <img src="portrait.jpg" alt="Bumgeun Park"> -->
@@ -55,7 +58,7 @@ sup{font-size:.85em;color:var(--blue);line-height:0}
 <div><h1>Bumgeun Park <small lang=ko>박범근</small></h1>
 <address>Ph.D. Candidate, Electrical Engineering · KAIST</address>
 <p>I study how agents can learn reliable policies from limited experience. My research combines reinforcement learning and imitation learning, with applications in robotics and autonomous driving.</p>
-<nav><a href="mailto:j4t123@kaist.ac.kr">Email</a><a href="https://scholar.google.co.kr/citations?user=x17qPmAAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/Bumgeun96">GitHub</a>
+<nav><a href="mailto:j4t123@kaist.ac.kr">Email</a><a href="https://scholar.google.co.kr/citations?user=x17qPmAAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/Bumgeun96">GitHub</a><a href="https://www.linkedin.com/in/bumgeun/?locale=en_US" hreflang="en">LinkedIn</a>
 <!-- <a href="./blog/">Blog</a> -->
 </nav></div></header>
 <section id="publications">
