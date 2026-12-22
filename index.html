@@ -65,6 +65,9 @@ main:has(#publications:target) header{display:none}
 #publications:target ~ section{display:none}
 .entry{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0}
 @media(max-width:700px){.entry{display:block;padding:16px 0}}
+#experience .etri-mark{display:block;width:104px;height:auto;margin:0 0 6px}
+#experience .research{color:inherit;margin-top:9px}
+@media(max-width:700px){#experience .affiliation{display:flex;align-items:center;gap:14px;margin-bottom:8px}#experience .etri-mark{width:82px;margin:0}}
 </style></head><body id="top"><main>
 <header>
 <!-- Replace the SVG with <img src="portrait.jpg" alt="Bumgeun Park"> -->
@@ -147,9 +150,11 @@ main:has(#publications:target) header{display:none}
 </section>
 <section id="experience">
 <div class="heading"><h2>Experience</h2></div>
-<div class="entry"><em>Sep 2024 – Present</em>
-<div><h3>Autonomous Driving Research</h3>
-<span>Electronics and Telecommunications Research Institute (ETRI)</span></div></div>
+<div class="entry"><div class="affiliation"><img class="etri-mark" src="https://www.etri.re.kr/images/eng/sub3/ci_img01.png" alt="" width="385" height="145" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+<em>Sep 2024 – Present</em></div>
+<div><h3>Research Assistant</h3>
+<span>Autonomous Driving Intelligence Research Section<br>Electronics and Telecommunications Research Institute (ETRI)</span>
+<span class="research">Developing deep reinforcement learning algorithms for autonomous driving.</span></div></div>
 </section>
 <section id="patents">
 <div class="heading"><h2>Patents</h2></div>
