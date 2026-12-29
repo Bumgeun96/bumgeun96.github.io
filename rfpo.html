@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFPO · Refinement-Based Flow Policy Optimization</title>
+<meta name="description" content="How a flow policy learns from its own refined actions in online reinforcement learning. Explore the method and six MuJoCo benchmarks.">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,940px);color:#192b40;font:16px/1.6 Arial,sans-serif}a{color:#205b93;text-decoration:none}a:hover{text-decoration:underline}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}nav,footer{padding:20px 0;font-size:14px;border-bottom:1px solid #dbe4ed}header{text-align:center;padding:46px 0 34px}h1,h2{font:normal clamp(34px,5.4vw,56px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:12px 0 22px;text-wrap:balance}h2{font-size:34px;margin:0}small,figcaption,footer{color:#526579;font-size:14px}.tag{font:bold 12px monospace;letter-spacing:.14em;color:#156d68}.links{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:21px}.links a,button{font:600 14px Arial;padding:10px 18px;border:1px solid #cbd7e2;border-radius:7px;background:white;color:#205b93;cursor:pointer}.links a:first-child,button:hover{background:#193c60;color:white}.lead{font:21px/1.5 Georgia,serif;max-width:700px;margin:0 auto 26px;text-align:center;text-wrap:pretty}figure{margin:0;background:#f3f7fb;border:1px solid #dbe5ee;border-radius:15px;padding:22px}canvas{width:100%;display:block}label{display:flex;align-items:center;gap:14px;font-size:14px;flex-wrap:wrap}input{accent-color:#205b93;width:min(40vw,240px)}output{font:bold 15px monospace;color:#205b93}figcaption{margin-top:12px}section{margin:54px auto}section p{max-width:760px;font:18px/1.6 Georgia,serif}ol{padding-left:24px}li{padding:5px 0 5px 6px}li::marker{font-weight:bold;color:#205b93}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dbe5ee;padding:11px 9px;white-space:nowrap}th:first-child{text-align:left}td:nth-child(2),th:nth-child(2){background:#edf5ff}td strong{color:#005e58;text-decoration:underline;text-underline-offset:3px}pre{padding:18px;font:14px/1.6 monospace;background:#f3f7fb;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #dbe4ed} @media(max-width:600px){figure{padding:12px}header{padding-top:28px}.lead{font-size:18px}.links a,button{padding:9px 12px}h2{font-size:28px}section{margin:36px auto}th,td{padding:8px 6px}th:first-child{position:sticky;left:0;background:#fff;white-space:normal;overflow-wrap:anywhere;max-width:134px}}
+</style></head><body>
+<nav><a href="./">← Bumgeun Park</a><a href="./#publications">All publications</a></nav>
+<main><header><div class="tag">RFPO &nbsp; / &nbsp; arXiv 2026</div><h1>Refinement-Based<br>Flow Policy Optimization</h1>
+<div><a href="./">Bumgeun Park*</a> &nbsp; Hyukjun Yang* &nbsp; Donghwan Lee</div><small>KAIST &nbsp; · &nbsp; * Equal contribution</small>
+<div class="links"><a href="https://arxiv.org/pdf/2609.15123">Paper PDF ↗</a><a href="https://arxiv.org/abs/2609.15123">arXiv ↗</a><a href="#results">Results</a><a href="#citation">BibTeX</a></div></header>
+<p class="lead">Can a policy improve by learning from its own actions? RFPO uses a critic to refine actions, trains a flow policy to reproduce them, then draws the next batch from the updated policy.</p>
+<figure><div class="row"><b>How the action distribution changes</b><small>Illustrative 2D example</small></div>
+<canvas width="1500" height="480" aria-label="Two plots compare initial Gaussian samples with samples after refinement toward three high-density regions."></canvas>
+<label>Refinement steps <input type="range" min="0" max="40" value="8"><output>8</output></label>
+<figcaption>Move the slider to follow 600 samples. The contours show a fixed target with three modes. This toy example runs Langevin proposals with a Metropolis correction and illustrates only the refinement step.</figcaption></figure>
+<section><h2>How RFPO learns</h2><p>A critic can score an action even when we cannot easily sample from the distribution it defines. RFPO uses that signal to build training targets for a flow policy in online reinforcement learning.</p>
+<ol><li><b>Sample.</b> Given a state, the current flow policy maps Gaussian noise to an action. Keep the original noise sample.</li>
+<li><b>Refine.</b> Starting from that action, take a few Metropolis-adjusted Langevin steps toward the target density proportional to exp(Q(s, a) / α).</li>
+<li><b>Learn and repeat.</b> Pair the original noise with the refined action. Self-target flow matching treats the refined action as a fixed target. The updated policy supplies the next round of actions.</li></ol>
+<p>With a fixed critic, exact flow matching and exact ODE integration, each cycle reproduces the distribution obtained by applying the refinement kernel to the current policy. In online training, the critic changes and the flow update is approximate.</p></section>
+<section id="results"><h2>MuJoCo results</h2><p>RFPO achieved the highest mean return on four of six tasks. DIPO led on Ant and DPMD on Hopper.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Benchmark table"><table><thead><tr><th>Task</th><th>RFPO</th><th>SAC</th><th>SDAC</th><th>DPMD</th><th>DIPO</th><th>RFM</th></tr></thead><tbody>
+<tr><th scope="row">HalfCheetah</th><td><strong>13,269</strong></td><td>10,228</td><td>12,663</td><td>11,274</td><td>12,928</td><td>9,705</td></tr>
+<tr><th scope="row">Walker2d</th><td><strong>5,456</strong></td><td>4,710</td><td>3,535</td><td>4,377</td><td>4,939</td><td>3,742</td></tr>
+<tr><th scope="row">Hopper</th><td>2,110</td><td>2,969</td><td>2,026</td><td><strong>3,038</strong></td><td>2,466</td><td>1,583</td></tr>
+<tr><th scope="row">Ant</th><td>5,854</td><td>4,061</td><td>-41</td><td>5,746</td><td><strong>6,033</strong></td><td>-7</td></tr>
+<tr><th scope="row">Swimmer</th><td><strong>343</strong></td><td>340</td><td>291</td><td>190</td><td>295</td><td>277</td></tr>
+<tr><th scope="row">HumanoidStandup (×10³)</th><td><strong>158.4</strong></td><td>149.5</td><td>153.7</td><td>125.1</td><td>147.2</td><td>147.7</td></tr>
+</tbody></table></div><small>Final smoothed returns averaged over five seeds. Underlines mark the highest mean in each row. See <a href="https://arxiv.org/pdf/2609.15123">Table 2 in the preprint</a> for variability across seeds.</small></section>
+<section id="citation"><div class="row"><h2>Citation</h2><button type="button" aria-live="polite">Copy BibTeX</button></div>
+<pre>@misc{park2026rfpo,
+  title = {Refinement-Based Flow Policy Optimization},
+  author = {Park, Bumgeun and Yang, Hyukjun and Lee, Donghwan},
+  year = {2026},
+  eprint = {2609.15123},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2609.15123}
+}</pre></section></main>
+<footer><a href="./">← Bumgeun Park</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s),btn=$('button');
+btn.onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);btn.textContent='Copied'}catch{getSelection().selectAllChildren($('pre'));btn.textContent='Selected — copy manually'}setTimeout(()=>btn.textContent='Copy BibTeX',2500)};
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),slider=$('input');
+let seed=27;
+const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+const normal=()=>Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand());
+const modes=[[-1.85,1],[0,-1.55],[1.85,1]],v=.22,h=.065;
+function density([x,y]){
+ let p=0,gx=0,gy=0;
+ for(const [a,b] of modes){const w=Math.exp(-((x-a)**2+(y-b)**2)/(2*v));p+=w;gx+=w*(a-x);gy+=w*(b-y)}
+ return [Math.log(p),gx/(p*v),gy/(p*v)];
+}
+function step(x){
+ const g=density(x),y=x.map((z,i)=>z+h*g[i+1]+Math.sqrt(2*h)*normal()),f=density(y);
+ const logq=(a,b,d)=>-a.reduce((s,z,i)=>s+(b[i]-z-h*d[i+1])**2,0)/(4*h);
+ return Math.log(rand())<f[0]-g[0]+logq(y,x,f)-logq(x,y,g)?y:x;
+}
+const frames=[Array.from({length:600},()=>[normal(),normal()])];
+for(let k=0;k<40;k++)frames.push(frames[k].map(step));
+function draw(){
+ const narrow=canvas.clientWidth<530,k=+slider.value;
+ $('output').value=k;canvas.width=narrow?750:1500;canvas.height=narrow?990:495;
+ for(let j=0;j<2;j++){
+ ctx.save();ctx.translate(375+(narrow?0:j*750),230+(narrow?j*495:0));
+ ctx.fillStyle='#fff';ctx.fillRect(-356,-205,712,410);
+ ctx.save();ctx.beginPath();ctx.rect(-356,-205,712,410);ctx.clip();
+ for(const [x,y] of modes)for(const r of [1.28,.98,.69,.39]){ctx.beginPath();ctx.arc(74*x,74*y,74*r,0,2*Math.PI);ctx.fillStyle='#6ab1bc22';ctx.fill();ctx.strokeStyle='#74a7b7';ctx.stroke()}
+ ctx.fillStyle=j?'#007d6cba':'#245cacaa';
+ for(const [x,y] of frames[j?k:0]){ctx.beginPath();ctx.arc(74*x,74*y,3.6,0,2*Math.PI);ctx.fill()}
+ ctx.restore();ctx.fillStyle='#192b40';ctx.font='600 26px Arial';ctx.textAlign='center';ctx.fillText(j?'After '+k+(k===1?' step':' steps'):'Initial samples',0,245);ctx.restore();
+ }}
+slider.oninput=draw;window.addEventListener('resize',draw);draw();
+</script></body></html>
